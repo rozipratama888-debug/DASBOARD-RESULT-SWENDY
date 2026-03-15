@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVE DRAW TOGEL - TEMA GAMBAR</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #F5C542;
+            --dark-bg: #050505;
+            --card-bg: rgba(10, 10, 10, 0.95);
+            --border-color: rgba(245, 197, 66, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background dengan overlay gelap */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            background: url('https://i.imgur.com/SKILTe6.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); /* Overlay gelap */
+            z-index: 0;
+        }
+
+        /* ================= SIDEBAR KIRI (JENIS PASARAN) ================= */
+        .sidebar-left {
+            width: 280px;
+            min-width: 280px;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Sidebar */
+        .sidebar-header {
+            padding: 20px;
+            background: #000;
+            border-bottom: 2px solid var(--primary-gold);
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-gold);
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(245, 197, 66, 0.4);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        /* Custom Scrollbar */
+        .sidebar-content::-webkit-scrollbar { width: 4px; }
+        .sidebar-content::-webkit-scrollbar-track { background: #111; }
+        .sidebar-content::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+
+        /* Tombol Tambah */
+        .btn-add-market {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--primary-gold);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--primary-gold);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-market:hover {
+            background: rgba(245, 197, 66, 0.1);
+            box-shadow: 0 0 10px rgba(245, 197, 66, 0.2);
+        }
+
+        /* List Pasaran */
+        .market-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .market-item {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .market-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(245, 197, 66, 0.1);
+        }
+
+        .market-item.active {
+            background: rgba(245, 197, 66, 0.05);
+            border: 1px solid var(--primary-gold);
+            box-shadow: 0 0 10px rgba(245, 197, 66, 0.15);
+        }
+
+        .market-btn {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .market-item.active .market-btn {
+            color: var(--primary-gold);
+        }
+
+        .m-icon {
+            width: 35px; height: 35px;
+            background: #111;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .m-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+        .m-name {
+            flex: 1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Actions (Edit/Delete) */
+        .m-actions {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .market-item:hover .m-actions { opacity: 1; }
+
+        .m-btn-small {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+        }
+        .btn-upload { background: #2e86de; }
+        .btn-delete { background: #ff4757; }
+
+        /* ================= KANAN (LIVE DRAW) ================= */
+        .main-content-right {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Header Live */
+        .live-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .live-title-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .live-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+        
+        .live-title i { color: #ff4757; font-size: 14px; }
+
+        .live-subtitle {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        .live-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .current-market-badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--primary-gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .current-market-badge i { color: var(--primary-gold); }
+
+        .btn-action {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+        .btn-refresh { background: #28a745; color: white; }
+        .btn-edit { background: #ffc107; color: #000; }
+        .btn-toggle { background: #333; color: white; border: 1px solid #444; }
+        
+        .btn-action:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Iframe Container */
+        .iframe-box {
+            flex: 1;
+            background: #000;
+            border-radius: 15px;
+            border: 2px solid var(--primary-gold);
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(245, 197, 66, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iframe-header-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            padding: 8px 15px;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .iframe-brand { font-size: 10px; color: #aaa; }
+        .iframe-brand span { color: var(--primary-gold); font-weight: bold; }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            margin-top: 30px; /* Space for overlay header */
+        }
+
+        .loading-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+        .loading-screen.hidden { opacity: 0; pointer-events: none; }
+        
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { margin-top: 10px; color: var(--primary-gold); font-size: 12px; letter-spacing: 1px; }
+
+        /* ================= MODAL ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #0a0a0a;
+            border: 1px solid var(--primary-gold);
+            padding: 25px;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.2);
+        }
+        .modal-title {
+            color: var(--primary-gold);
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .input-group { margin-bottom: 15px; }
+        .input-style {
+            width: 100%;
+            padding: 10px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+        }
+        .input-style:focus { border-color: var(--primary-gold); outline: none; }
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-modal {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .btn-save { background: var(--primary-gold); color: #000; }
+        .btn-cancel { background: #333; color: #fff; }
+
+        /* Emoji Grid */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 5px;
+            background: #111;
+            border-radius: 5px;
+        }
+        .emoji-item { font-size: 20px; text-align: center; cursor: pointer; padding: 5px; border-radius: 4px; }
+        .emoji-item:hover { background: #222; }
+        .emoji-item.selected { background: rgba(245, 197, 66, 0.2); border: 1px solid var(--primary-gold); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar-left { position: absolute; left: 0; z-index: 20; width: 260px; box-shadow: 5px 0 20px rgba(0,0,0,0.8); }
+            .sidebar-hidden { transform: translateX(-100%); }
+            .live-title { font-size: 18px; }
+            .current-market-badge { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ================= KIRI: JENIS PASARAN ================= -->
+        <aside class="sidebar-left" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Jenis Pasaran</h2>
+            </div>
+            <div class="sidebar-content">
+                <button class="btn-add-market" onclick="openModal('addModal')"><i class="fas fa-plus"></i> Tambah Pasaran</button>
+                <div class="market-list" id="marketList">
+                    <!-- JS akan mengisi ini -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= KANAN: LIVE DRAW ================= -->
+        <main class="main-content-right">
+            <div class="live-header">
+                <div class="live-title-box">
+                    <div class="live-title"><i class="fas fa-circle"></i> LIVE DRAW</div>
+                    <div class="live-subtitle">Real-time Result</div>
+                </div>
+                
+                <div class="live-controls">
+                    <div class="current-market-badge">
+                        <i class="fas fa-trophy"></i>
+                        <span id="displayMarket">Pilih Pasaran</span>
+                    </div>
+                    <button class="btn-action btn-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <button class="btn-action btn-refresh" onclick="refreshLive()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    <button class="btn-action btn-edit" onclick="openModal('editModal')"><i class="fas fa-edit"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="iframe-box">
+                <div class="iframe-header-overlay">
+                    <div class="iframe-brand">POWERED BY <span>SWENDY</span></div>
+                    <div class="iframe-brand" id="displayUrlSmall">-</div>
+                </div>
+                <div class="loading-screen" id="loading">
+                    <div class="spinner"></div>
+                    <div class="loading-text">MEMUAT DATA...</div>
+                </div>
+                <iframe id="liveFrame" src="" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-content">
+            <div class="modal-title">Tambah Pasaran Baru</div>
+            <div class="input-group">
+                <input type="text" id="inputNama" class="input-style" placeholder="Nama Pasaran (Contoh: HOKIDRAW)">
+            </div>
+            <div class="input-group">
+                <input type="text" id="inputLink" class="input-style" placeholder="Link Live Draw (https://...)">
+            </div>
+            <div class="input-group">
+                <label style="font-size: 12px; color: #aaa;">Pilih Ikon:</label>
+                <div class="emoji-grid" id="emojiGridAdd"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn-modal btn-cancel" onclick="closeModal('addModal')">Batal</button>
+                <button class="btn-modal btn-save" onclick="saveNewMarket()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Link -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <div class="modal-title">Edit Link Live</div>
+            <div class="input-group">
+                <input type="text" id="editLinkInput" class="input-style" placeholder="Link URL baru...">
+            </div>
+            <div class="btn-group">
+                <button class="btn-modal btn-cancel" onclick="closeModal('editModal')">Batal</button>
+                <button class="btn-modal btn-save" onclick="saveEditLink()">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ganti Icon -->
+    <div class="modal-overlay" id="iconModal">
+        <div class="modal-content">
+            <div class="modal-title">Ganti Ikon Pasaran</div>
+            <div class="input-group">
+                <div class="emoji-grid" id="emojiGridEdit"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn-modal btn-cancel" onclick="closeModal('iconModal')">Batal</button>
+                <button class="btn-modal btn-save" onclick="saveIconChanges()">Simpan Ikon</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Default
+        let markets = [
+            {id: 1, name: 'HOKIDRAW', url: 'https://hokidraw.com/live-draw.html', icon: '🎰'},
+            {id: 2, name: 'CHELSEA', url: 'https://chelseapools.co.uk/draw-result.html', icon: '⚽'},
+            {id: 3, name: 'POIPET', url: 'https://poipetlottery.com/liveresult', icon: '🎲'},
+            {id: 4, name: 'BANGKOK', url: 'https://bangkokpoolstoday.com/drawResult.html', icon: '🏙️'},
+            {id: 5, name: 'TOTOCAMBODIA', url: 'https://totocambodialive.com/live-draw.html', icon: '🦁'},
+        ];
+
+        let activeMarket = null;
+        let selectedIcon = null;
+        let iconTargetId = null;
+        let sidebarVisible = true;
+
+        const emojis = ['🎰','🎲','🎯','⚽','🏀','🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐙','🦑','🦈','🐬','🐳','🌻','🌸','🌺','🍀','🍁','🍂','🍄','🌈','⭐','🌟','✨','💫','🌙','☀️','🔥','💧','💎','💍','👑','🎩','🧢'];
+
+        // Init
+        window.onload = () => {
+            loadData();
+            renderList();
+            generateEmojiPickers();
+        };
+
+        // Functions
+        function loadData() {
+            const saved = localStorage.getItem('ld_markets');
+            if(saved) markets = JSON.parse(saved);
+        }
+
+        function saveData() {
+            localStorage.setItem('ld_markets', JSON.stringify(markets));
+        }
+
+        function renderList() {
+            const list = document.getElementById('marketList');
+            list.innerHTML = '';
+            
+            markets.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'market-item' + (activeMarket === m.id ? ' active' : '');
+                div.innerHTML = `
+                    <button class="market-btn" onclick="selectMarket(${m.id})">
+                        <div class="m-icon">${m.icon}</div>
+                        <div class="m-name">${m.name}</div>
+                    </button>
+                    <div class="m-actions">
+                        <button class="m-btn-small btn-upload" onclick="openIconModal(${m.id})"><i class="fas fa-image"></i></button>
+                        <button class="m-btn-small btn-delete" onclick="deleteMarket(${m.id})"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function selectMarket(id) {
+            activeMarket = id;
+            const m = markets.find(x => x.id === id);
+            
+            document.getElementById('displayMarket').innerText = m.name;
+            document.getElementById('displayUrlSmall').innerText = m.url.substring(0, 30) + '...';
+            document.getElementById('liveFrame').src = m.url;
+            document.getElementById('loading').classList.remove('hidden');
+            
+            renderList();
+        }
+
+        function refreshLive() {
+            if(activeMarket) {
+                document.getElementById('liveFrame').src = document.getElementById('liveFrame').src;
+                document.getElementById('loading').classList.remove('hidden');
+            } else {
+                alert('Pilih pasaran dulu!');
+            }
+        }
+
+        document.getElementById('liveFrame').onload = () => document.getElementById('loading').classList.add('hidden');
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            if(sidebarVisible) sb.classList.add('sidebar-hidden');
+            else sb.classList.remove('sidebar-hidden');
+            sidebarVisible = !sidebarVisible;
+        }
+
+        // Modal Controls
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { 
+            document.getElementById(id).style.display = 'none'; 
+            selectedIcon = null;
+        }
+
+        function generateEmojiPickers() {
+            const gridAdd = document.getElementById('emojiGridAdd');
+            const gridEdit = document.getElementById('emojiGridEdit');
+            const html = emojis.map(e => `<div class="emoji-item" onclick="pickEmoji(this, '${e}')">${e}</div>`).join('');
+            gridAdd.innerHTML = html;
+            gridEdit.innerHTML = html;
+        }
+
+        function pickEmoji(el, emoji) {
+            // Reset selection
+            const parent = el.parentElement;
+            parent.querySelectorAll('.emoji-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedIcon = emoji;
+        }
+
+        // CRUD
+        function saveNewMarket() {
+            const nama = document.getElementById('inputNama').value.trim().toUpperCase();
+            const link = document.getElementById('inputLink').value.trim();
+            
+            if(!nama || !link || !selectedIcon) {
+                alert('Isi semua data dan pilih ikon!');
+                return;
+            }
+
+            markets.push({
+                id: Date.now(),
+                name: nama,
+                url: link,
+                icon: selectedIcon
+            });
+
+            saveData();
+            renderList();
+            closeModal('addModal');
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputLink').value = '';
+        }
+
+        function deleteMarket(id) {
+            if(confirm('Hapus pasaran ini?')) {
+                markets = markets.filter(m => m.id !== id);
+                if(activeMarket === id) {
+                    activeMarket = null;
+                    document.getElementById('liveFrame').src = '';
+                    document.getElementById('displayMarket').innerText = 'Pilih Pasaran';
+                }
+                saveData();
+                renderList();
+            }
+        }
+
+        function openIconModal(id) {
+            iconTargetId = id;
+            openModal('iconModal');
+        }
+
+        function saveIconChanges() {
+            if(!selectedIcon) { alert('Pilih ikon dulu!'); return; }
+            const m = markets.find(x => x.id === iconTargetId);
+            m.icon = selectedIcon;
+            saveData();
+            renderList();
+            closeModal('iconModal');
+        }
+
+        function saveEditLink() {
+            if(!activeMarket) { alert('Tidak ada pasaran aktif!'); return; }
+            const newLink = document.getElementById('editLinkInput').value.trim();
+            if(!newLink) return;
+            
+            const m = markets.find(x => x.id === activeMarket);
+            m.url = newLink;
+            saveData();
+            
+            // Reload
+            document.getElementById('liveFrame').src = newLink;
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('displayUrlSmall').innerText = newLink.substring(0, 30) + '...';
+            closeModal('editModal');
+        }
+
+    </script>
+</body>
+</html>
